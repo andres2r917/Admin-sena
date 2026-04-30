@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('course_teachers', function (Blueprint $table) {
             $table->id();
-
+            
          $table->unsignedBigInteger('teacher_id')->nullable()->unique();
 
               $table->foreign('teacher_id')

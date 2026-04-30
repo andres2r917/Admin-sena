@@ -13,9 +13,10 @@ return new class extends Migration
     {
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->date('day');  
 
                $table->unsignedBigInteger('area_id')->nullable()->unique();
-
               $table->foreign('area_id')
                 ->references('id')
                 ->on('areas')

@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('teachers', function (Blueprint $table) {
             $table->id();
-            $table->integer('course number');
-            $table->date('day');
+            $table->string('name');
+            $table->string('email');
             
              $table->unsignedBigInteger('area_id')->nullable()->unique();
 

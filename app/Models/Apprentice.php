@@ -8,4 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class Apprentice extends Model
 {
     use HasFactory;
+    
+      public function Course(){
+        return $this->belongsTo('App\Models\Course');
+    }
+      public function computer(){
+        return $this->belongsTo('App\Models\Computer');
+    }
 }
