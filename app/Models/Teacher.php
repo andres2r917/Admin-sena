@@ -22,4 +22,10 @@ class Teacher extends Model
     {
         return $this->belongsToMany(Course::class);
     }
+       protected $fillable = [
+        'name',
+        'email',
+        'area_id',
+        'training_center_id',
+    ];
 }

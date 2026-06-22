@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Area;
-
 class AreaController extends Controller
 {
     //
@@ -40,5 +39,5 @@ class AreaController extends Controller
         $areas->name=$peticion->name;
         $areas->save();
         return $areas;
-    }
+    } 
 }

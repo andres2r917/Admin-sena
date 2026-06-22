@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Apprentice;
 use PhpParser\Node\Expr\FuncCall;
+use App\Models\Course;
+use App\Models\Computer;
 
 class ApprenticeController extends Controller
 {
@@ -55,5 +57,15 @@ class ApprenticeController extends Controller
     }
     public function consulta65(){
         return Apprentice::with(['course', 'computer'])->get();
+    }
+    
+    public function registro(){
+        $courses = Course::all(); 
+        $computers = Computer::all();
+        return view('aprendiz.registro', compact('courses', 'computers'));
+    }
+    
+    public function dato(Request $request){
+        Apprentice::create($request->all());
     }
 }

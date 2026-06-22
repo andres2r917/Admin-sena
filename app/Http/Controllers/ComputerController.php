@@ -32,6 +32,9 @@ class ComputerController extends Controller
     public function consulta60(){
         return Computer::doesntHave('apprentice')->get();
     }
+     public function marca(){
+        return view('computer.computador');
+    }
     public function operacion(){
         return view('computer.computador');
     }
@@ -40,5 +43,8 @@ class ComputerController extends Controller
         $manejo->numero = $comillas->numero;
         $manejo->marca = $comillas->marca;
         return $manejo;
+    }
+     public function model(Request $request){
+        Computer::create($request->all());
     }
 }

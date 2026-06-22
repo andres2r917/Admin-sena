@@ -33,7 +33,11 @@ class TrainingCenterController extends Controller
     public function consulta68(){
         return Training_center::withCount('teachers')->get();
     }
+
     public function operador(){
+        return view('trainingcenter.registro');
+    }
+     public function registro(){
         return view('trainingcenter.registro');
     }
     public function recurso(Request $request){
@@ -42,6 +46,8 @@ class TrainingCenterController extends Controller
         $constructor->location = $request->location;
         $constructor->save();
         return $constructor;
-
+    }
+       public function dato(Request $request){
+        Training_center::create($request->all());
     }
 }

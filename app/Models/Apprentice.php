@@ -17,4 +17,11 @@ class Apprentice extends Model
     {
         return $this->belongsTo(Computer::class);
     }
+       protected $fillable = [
+        'name',
+        'email',
+        'cell_number',
+        'course_id',
+        'computer_id',
+    ];
 }
