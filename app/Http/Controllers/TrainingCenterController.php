@@ -3,51 +3,35 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Training_center;
+use App\Models\TrainingCenter;
 
 class TrainingCenterController extends Controller
 {
-    //
-    public function consulta4(){
-        $todos = Training_center::all();
-        return $todos;
-    }
-    public function consulta19(){
-        $ciudad = Training_center::where('location','Cali')->get();
-        return $ciudad;
-    }
-    public function consulta30(){
-        return Training_center::where('name', 'like', '%tele%')->get();
-    }
-    /*public function consulta55(){
-        return Training_center::withCount('courses')
-            ->orderBy('courses_count', 'desc')
-            ->first();
-    }*/
-    /*public function consulta59(){
-        return Training_center::doesntHave('courses')->get();
-    }*/
-    /*public function consulta64(){
-        return Training_center::withCount('courses')->get();
-    }*/
-    public function consulta68(){
-        return Training_center::withCount('teachers')->get();
+    public function index()
+    {
+        $training_centers = TrainingCenter::all();
+
+        // CORRECCIÓN: De 'trainingcenters.index' a 'trainingcenter.index'
+        return view('trainingcenter.index', compact('training_centers'));
     }
 
-    public function operador(){
+    public function registro()
+    {
+        // CORRECCIÓN (Línea 21): De 'trainingcenters.registrar' a 'trainingcenter.registro'
         return view('trainingcenter.registro');
     }
-     public function registro(){
-        return view('trainingcenter.registro');
-    }
-    public function recurso(Request $request){
-        $constructor = new Training_center();
-        $constructor->name = $request->name;
-        $constructor->location = $request->location;
-        $constructor->save();
-        return $constructor;
-    }
-       public function dato(Request $request){
-        Training_center::create($request->all());
+
+    public function dato(Request $request)
+    {
+        // Es buena práctica validar antes de guardar
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'location' => 'required|string|max:255',
+        ]);
+
+        TrainingCenter::create($request->all());
+
+        // Redirecciona para evitar que la pantalla quede en blanco
+        return redirect()->route('training_center.index')->with('success', 'Centro creado con éxito');
     }
 }

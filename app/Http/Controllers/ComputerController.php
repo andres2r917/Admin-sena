@@ -7,44 +7,51 @@ use App\Models\Computer;
 
 class ComputerController extends Controller
 {
-    //
-    public function consulta6(){
-        $todos = Computer::all();
-        return $todos;
-    }
-    public function consulta17(){
-        $lenovo = Computer::where('marca','Lenovo')->get();
-        return $lenovo;
-    }
-    public function consulta18(){
-        $hp = Computer::where('marca','HP')->get();
-        return $hp;
-    }
-    public function consulta21(){
-        return Computer::where('id', '>', 10)->get();
-    }
-    public function consulta28(){
-        return Computer::whereBetween('numero', [1, 5])->get();
-    }
-    public function consulta35(){
-        return Computer::orderBy('marca', 'asc')->get();
-    }
-    public function consulta60(){
-        return Computer::doesntHave('apprentice')->get();
-    }
-     public function marca(){
+    /**
+     * Muestra la vista del computador (marca).
+     */
+    public function marca()
+    {
         return view('computer.computador');
     }
-    public function operacion(){
+
+    /**
+     * Muestra la vista del computador (operacion).
+     */
+    public function operacion()
+    {
         return view('computer.computador');
     }
-    public function salir(Request $comillas){
+
+    /**
+     * Método de prueba/salida de datos.
+     */
+    public function salir(Request $comillas)
+    {
         $manejo = new Computer();
         $manejo->numero = $comillas->numero;
         $manejo->marca = $comillas->marca;
         return $manejo;
     }
-     public function model(Request $request){
-        Computer::create($request->all());
+
+    /**
+     * Almacena el computador en la base de datos de forma segura.
+     */
+    public function model(Request $request)
+    {
+        // 1. Validamos que los campos del formulario no lleguen vacíos
+        $request->validate([
+            'numero' => 'required',
+            'marca'  => 'required',
+        ]);
+
+        // 2. Mapeamos los datos de español a inglés para que coincidan con la Base de Datos
+        Computer::create([
+            'number' => $request->numero, // Guarda el input 'numero' en la columna 'number'
+            'brand'  => $request->marca,  // Guarda el input 'marca' en la columna 'brand'
+        ]);
+
+        // 3. Redirecciona a la página anterior con un mensaje de éxito
+        return redirect()->back()->with('success', 'Computador registrado exitosamente.');
     }
 }
