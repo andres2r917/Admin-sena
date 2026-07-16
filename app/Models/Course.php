@@ -13,7 +13,7 @@ class Course extends Model
         return $this->belongsTo(Area::class);
     }
 
-    public function training_center()
+    public function trainingcenter()
     {
         return $this->belongsTo(Training_Center::class);
     }
@@ -27,10 +27,11 @@ class Course extends Model
     {
         return $this->belongsToMany(Teacher::class);
     }
-       protected $fillable = [
-        'course_number',
-        'day',
-        'area_id',
-        'training_centers_id',
-    ];
+    protected $fillable = [
+    'course_number',
+    'name',
+    'day',
+    'area_id',
+    'trainingcenter_id',
+];
 }

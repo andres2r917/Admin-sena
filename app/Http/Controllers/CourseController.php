@@ -34,19 +34,18 @@ class CourseController extends Controller
     /**
      * Almacena un nuevo curso en la base de datos.
      */
-    public function dato(Request $request)
-    {
-        // Validamos que los campos requeridos lleguen desde el formulario
-        $request->validate([
-            'name' => 'required|string|max:255', 
-            'area_id' => 'required',
-            'training_center_id' => 'required',
-        ]);
+public function dato(Request $request)
+{
+    $request->validate([
+        'course_number' => 'required|string|max:255',
+        'name' => 'required|string|max:255',
+        'day' => 'required|date',
+        'area_id' => 'required',
+        'training_center_id' => 'required',
+    ]);
 
-        // Guarda el curso usando asignación masiva
-        Course::create($request->all());
+    Course::create($request->all());
 
-        // Redirecciona al index de cursos
-        return redirect()->route('course.index')->with('success', 'Curso creado con éxito.');
-    }
+    return redirect()->route('course.index')->with('success', 'Curso creado con éxito.');
+}
 }

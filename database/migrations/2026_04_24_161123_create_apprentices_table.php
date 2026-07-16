@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email');
-            $table->integer('cell phone number');
+            $table->string('cell_number', 10);
 
             $table->unsignedBigInteger('course_id')->nullable()->unique();
 

@@ -15,7 +15,7 @@ class Teacher extends Model
 
     public function trainingCenter()
     {
-        return $this->belongsTo(Training_center::class);
+        return $this->belongsTo(TrainingCenter::class, 'training_center_id');
     }
 
     public function courses()

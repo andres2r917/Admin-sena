@@ -32,8 +32,8 @@ Route::get('show/{id}', [AreaController::class, 'show'])->name('areas.show');
 
 // RUTAS DE CENTROS DE FORMACIÓN
 Route::get('trainingcenter/registrar', [TrainingCenterController::class, 'registro'])->name('trainingcenters.registrar');
-Route::post('trainingcenter/dato', [TrainingCenterController::class, 'dato'])->name('trainingcenters.datos');
-Route::get('trainingcenter/list', [TrainingCenterController::class, 'index'])->name('trainingcenters.index'); // <-- AGREGADA
+Route::post('trainingcenter/dato', [TrainingCenterController::class, 'datos'])->name('trainingcenters.datos'); // <-- Cambiado 'dato' por 'datos'
+Route::get('trainingcenter/list', [TrainingCenterController::class, 'index'])->name('trainingcenters.index');
 
 // RUTAS DE COMPUTADORES
 Route::get('computer/computador', [ComputerController::class, 'marca'])->name('computer.computador');
@@ -43,6 +43,7 @@ Route::get('computer/list', [ComputerController::class, 'index'])->name('compute
 // RUTAS DE INSTRUCTORES (TEACHER)
 Route::get('teacher/registro', [TeacherController::class, 'registro'])->name('teacher.registro');
 Route::post('teacher/admin', [TeacherController::class, 'dato'])->name('teacher.admin');
+Route::get('teacher', [TeacherController::class, 'index'])->name('teacher.index');
 
 // RUTAS DE CURSOS (COURSE)
 Route::get('course/registro', [CourseController::class, 'registro'])->name('course.registro');

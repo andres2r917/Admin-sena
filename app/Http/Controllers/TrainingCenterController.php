@@ -7,31 +7,36 @@ use App\Models\TrainingCenter;
 
 class TrainingCenterController extends Controller
 {
+    // Muestra la lista de centros
     public function index()
     {
         $training_centers = TrainingCenter::all();
-
-        // CORRECCIÓN: De 'trainingcenters.index' a 'trainingcenter.index'
         return view('trainingcenter.index', compact('training_centers'));
     }
 
+    // Muestra el formulario de registro del centro
     public function registro()
     {
-        // CORRECCIÓN (Línea 21): De 'trainingcenters.registrar' a 'trainingcenter.registro'
         return view('trainingcenter.registro');
     }
 
-    public function dato(Request $request)
+    // NUEVO MÉTODO: Guarda el centro de formación en la base de datos
+   // Guarda el centro de formación en la base de datos
+    public function datos(Request $request)
     {
-        // Es buena práctica validar antes de guardar
+        // 1. Validamos los campos que vienen del formulario
         $request->validate([
             'name' => 'required|string|max:255',
             'location' => 'required|string|max:255',
         ]);
 
-        TrainingCenter::create($request->all());
+        // 2. Creamos el registro en la tabla 'training_centers'
+        TrainingCenter::create([
+            'name' => $request->name,
+            'location' => $request->location,
+        ]);
 
-        // Redirecciona para evitar que la pantalla quede en blanco
-        return redirect()->route('training_center.index')->with('success', 'Centro creado con éxito');
+        // 3. Redireccionamos a la lista de centros
+        return redirect()->route('trainingcenters.index')->with('success', 'Centro de formación creado con éxito.');
     }
 }

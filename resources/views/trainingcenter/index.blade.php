@@ -3,7 +3,7 @@
 @section('content')
 <div class="container mt-4">
     <div class="card shadow">
-        <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
+        <div  class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
             <h4 class="mb-0 fw-bold">Centros de Formación</h4>
             <a href="{{ route('trainingcenters.registrar') }}" class="btn btn-dark btn-sm fw-bold">Nuevo Centro</a>
         </div>

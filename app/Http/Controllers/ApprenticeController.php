@@ -14,7 +14,7 @@ class ApprenticeController extends Controller
         $apprentices = Apprentice::all();
 
         // CORRECCIÓN: De 'Aprendice.index' a 'aprendiz.index'
-        return view('aprendiz.index', compact('apprentices'));
+        return view('aprendice.index', compact('apprentices'));
     }
 
   public function registro()
@@ -27,12 +27,18 @@ class ApprenticeController extends Controller
 }
   
 
-    public function dato(Request $request)
-    {
-        // Guardamos el registro
-        Apprentice::create($request->all());
+public function dato(Request $request)
+{
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|unique:apprentices,email',
+        'cell_number' => 'required|string|max:20',
+        'course_id' => 'required|exists:courses,id',
+        'computer_id' => 'required|exists:computers,id',
+    ]);
 
-        // Redireccionamos para que no se quede la pantalla en blanco
-        return redirect()->route('apprentice.index')->with('success', 'Aprendiz creado con éxito');
-    }
+    Apprentice::create($request->all());
+
+    return redirect()->route('Aprendice.index')->with('success', 'Aprendiz registrado exitosamente.');
+}
 }

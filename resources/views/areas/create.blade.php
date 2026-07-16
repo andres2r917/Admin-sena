@@ -4,7 +4,7 @@
         <div class="row justify-content-center">
             <div class="col-md-6">
                 <div class="card shadow-lg border-0 rounded-4">
-                    <div class="card-header text-center text-white" style="background-color:#00324D;">
+                    <div style="background-color: limegreen" class="card-header text-center text-white" style="background-color:#00324D;">
                         <h3 class="mb-0">
                             <i class="fas fa-layer-group me-2"></i>
                             Registro de Área
@@ -24,7 +24,7 @@
                                     placeholder="Escriba el nombre del área">
                             </div>
                             <div class="d-grid">
-                                <button type="submit" class="btn btn-success btn-lg">
+                                <button style="background-color: limegreen" type="submit" class="btn btn-success btn-lg">
                                     <i class="fas fa-save me-2"></i>
                                     Registrar Área
                                 </button>

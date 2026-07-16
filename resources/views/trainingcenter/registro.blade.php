@@ -18,7 +18,7 @@
         </div>
 
 
-        <button type="submit" class="btn btn-primary w-100">Guardar Centro</button>
+        <button style="background-color: limegreen" type="submit" class="btn btn-primary w-100">Guardar Centro</button>
     </form>
 </div>
 @endsection

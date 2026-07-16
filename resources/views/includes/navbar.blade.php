@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar navbar-dark" style="background-color: #113ede">
+<nav class="navbar navbar-expand navbar-dark" style="background-color: #2cb039;">
     <div class="container-fluid">
       <img src="https://www.sena.edu.co/Paginas/img/logo-sena-blanco.png" alt="logo_sena" width="50" height="50">
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,7 +53,7 @@
         </ul>
         <form class="d-flex" role="search">
           <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-          <button class="btn btn-outline-success" type="submit">buscar</button>
+          <button  style= "background-color: rgba(63, 188, 38, 0.829)" class="btn btn-outline-success" type="submit">buscar</button>
         </form>
       </div>
     </div>
