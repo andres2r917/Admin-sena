@@ -29,6 +29,10 @@ Route::get('areas/create', [AreaController::class, 'create'])->name('areas.creat
 Route::post('areas/store', [AreaController::class, 'salida'])->name('areas.store');
 Route::get('areas/list', [AreaController::class, 'index'])->name('areas.index');
 Route::get('show/{id}', [AreaController::class, 'show'])->name('areas.show');
+//CRUDS
+Route::get('areas/{id}/edit', [AreaController::class, 'edit'])->name('areas.edit');
+Route::put('areas/{id}', [AreaController::class, 'update'])->name('areas.update');
+Route::delete('areas/{id}', [AreaController::class, 'destroy'])->name('areas.destroy');
 
 // RUTAS DE CENTROS DE FORMACIÓN
 Route::get('trainingcenter/registrar', [TrainingCenterController::class, 'registro'])->name('trainingcenters.registrar');
@@ -44,6 +48,10 @@ Route::get('computer/list', [ComputerController::class, 'index'])->name('compute
 Route::get('teacher/registro', [TeacherController::class, 'registro'])->name('teacher.registro');
 Route::post('teacher/admin', [TeacherController::class, 'dato'])->name('teacher.admin');
 Route::get('teacher', [TeacherController::class, 'index'])->name('teacher.index');
+//  CRUDS
+Route::get('profesores/{id}/edit', [TeacherController::class, 'edit'])->name('teacher.edit');
+Route::put('profesores/{id}', [TeacherController::class, 'update'])->name('teacher.update');
+Route::delete('profesores/{id}', [TeacherController::class, 'destroy'])->name('teacher.destroy');
 
 // RUTAS DE CURSOS (COURSE)
 Route::get('course/registro', [CourseController::class, 'registro'])->name('course.registro');
@@ -54,3 +62,7 @@ Route::get('course/list', [CourseController::class, 'index'])->name('course.inde
 Route::get('aprendice/registro', [ApprenticeController::class, 'registro'])->name('Aprendice.registro');
 Route::post('aprendice/admin', [ApprenticeController::class, 'dato'])->name('Aprendice.admin');
 Route::get('aprendice/list', [ApprenticeController::class, 'index'])->name('Aprendice.index');
+//CRUDS
+Route::get('aprendices/{id}/edit', [ApprenticeController::class, 'edit'])->name('Aprendice.edit');
+Route::put('aprendices/{id}', [ApprenticeController::class, 'update'])->name('Aprendice.update');
+Route::delete('aprendices/{id}', [ApprenticeController::class, 'destroy'])->name('Aprendice.destroy');

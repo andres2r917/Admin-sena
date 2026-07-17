@@ -1,54 +1,85 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container mx-auto py-8">
-    <div class="flex justify-between items-center mb-6">
-        <h1 class="text-2xl font-bold text-gray-800">Listado de Profesores</h1>
-        
-        <!-- Botón para ir al formulario de registro (Ruta corregida a 'teacher.registro') -->
-        <a href="{{ route('teacher.registro') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded shadow">
-            Registrar Profesor
-        </a>
-    </div>
+<div class="container mt-4 mb-5">
+    <!-- Mensaje de Éxito -->
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
 
-    <!-- Contenedor de la Tabla -->
-    <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-md">
-        <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
-            <thead class="bg-gray-50">
-                <tr>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">ID</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">Nombre</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">Correo Electrónico</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">Área</th>
-                    <th scope="col" class="px-6 py-4 font-medium text-gray-900">Centro de Entrenamiento</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100 border-t border-gray-100">
-                @forelse ($teachers as $teacher)
-                    <tr class="hover:bg-gray-50">
-                        <td class="px-6 py-4 font-bold text-gray-900">{{ $teacher->id }}</td>
-                        <td class="px-6 py-4 font-medium text-gray-900">{{ $teacher->name }}</td>
-                        <td class="px-6 py-4">{{ $teacher->email }}</td>
-                        <td class="px-6 py-4">
-                            <span class="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-600">
-                                {{ $teacher->area->name ?? 'Sin Área' }}
-                            </span>
-                        </td>
-                        <td class="px-6 py-4">
-                            <span class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2 py-1 text-xs font-semibold text-green-600">
-                                {{ $teacher->trainingCenter->name ?? 'Sin Centro' }}
-                            </span>
-                        </td>
-                    </tr>
-                @empty
+    <div class="card shadow"> 
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+            <h5 class="mb-0 fw-bold">Listado de Profesores</h5>
+            <!-- Botón para ir al formulario de registro -->
+            <a href="{{ route('teacher.registro') }}" class="btn btn-primary btn-sm fw-bold">
+                Registrar Profesor
+            </a>
+        </div>
+
+        <!-- Cuerpo de la tarjeta con la tabla en Bootstrap -->
+        <div class="card-body p-0 table-responsive">
+            <table class="table table-striped table-hover mb-0 align-middle text-sm">
+                <thead class="table-dark">
                     <tr>
-                        <td colspan="5" class="px-6 py-8 text-center text-gray-400">
-                            No hay profesores registrados todavía.
-                        </td>
+                        <th scope="col" class="ps-4" style="width: 80px;">ID</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Correo Electrónico</th>
+                        <th scope="col">Área</th>
+                        <th scope="col">Centro de Entrenamiento</th>
+                        <th scope="col" class="text-center pe-4" style="width: 220px;">Acciones</th>
                     </tr>
-                @endforelse
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @forelse ($teachers as $teacher)
+                        <tr>
+                            <td class="ps-4 fw-bold text-secondary">#{{ $teacher->id }}</td>
+                            <td class="fw-semibold text-dark">{{ $teacher->name }}</td>
+                            <td>{{ $teacher->email }}</td>
+                            <td>
+                                <span class="badge bg-primary text-wrap">
+                                    {{ $teacher->area->name ?? 'Sin Área' }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-success text-wrap">
+                                    {{ $teacher->trainingCenter->name ?? 'Sin Centro' }}
+                                </span>
+                            </td>
+                            <td class="pe-4">
+                                <!-- Botones de acción alineados -->
+                                <div class="d-flex justify-content-center gap-2">
+                                    <!-- Botón Editar -->
+                                    <a href="{{ route('teacher.edit', $teacher->id) }}" class="btn btn-sm btn-warning fw-bold d-flex align-items-center">
+                                        Editar
+                                    </a>
+
+                                    <!-- Botón Eliminar -->
+                                    <form action="{{ route('teacher.destroy', $teacher->id) }}" method="POST" onsubmit="return confirm('¿Estás seguro de que deseas eliminar a este profesor?');" class="m-0">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger fw-bold">
+                                            Eliminar
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <h6 class="fw-bold">No hay profesores registrados todavía.</h6>
+                                <a href="{{ route('teacher.registro') }}" class="btn btn-sm btn-outline-primary mt-2">
+                                    Registrar el primero
+                                </a>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 @endsection

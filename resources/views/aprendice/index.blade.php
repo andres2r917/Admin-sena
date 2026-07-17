@@ -20,7 +20,8 @@
                     <th scope="col">Email</th>
                     <th scope="col">Celular</th>
                     <th scope="col">Curso (Ficha)</th>
-                    <th scope="col" class="pe-4">Computador Asignado</th>
+                    <th scope="col">Computador Asignado</th>
+                    <th scope="col" class="text-center pe-4" style="width: 200px;">Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -35,15 +36,33 @@
                                 {{ $apprentice->course->course_number ?? 'Sin Ficha' }}
                             </span>
                         </td>
-                        <td class="pe-4">
+                        <td>
                             <span class="badge bg-success">
                                 {{ $apprentice->computer->number ?? 'Sin Computador' }}
                             </span>
                         </td>
+                        <td class="pe-4">
+                            <!-- Contenedor flex para alinear los botones -->
+                            <div class="d-flex justify-content-center gap-2">
+                                <!-- Botón Editar -->
+                                <a href="{{ route('Aprendice.edit', $apprentice->id) }}" class="btn btn-sm btn-warning fw-bold d-flex align-items-center gap-1">
+                                    <i class="bi bi-pencil-square"></i> Editar
+                                </a>
+
+                                <!-- Botón Borrar -->
+                                <form action="{{ route('Aprendice.destroy', $apprentice->id) }}" method="POST" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este aprendiz?');" class="m-0">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-danger fw-bold d-flex align-items-center gap-1">
+                                        <i class="bi bi-trash"></i> Borrar
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="text-center py-5 text-muted">
+                        <td colspan="7" class="text-center py-5 text-muted">
                             <i class="bi bi-people fs-1 d-block mb-3 text-secondary"></i>
                             <h6 class="fw-bold">No hay aprendices registrados todavía</h6>
                             <a href="{{ route('Aprendice.registro') }}" class="btn btn-sm btn-outline-primary mt-2">
